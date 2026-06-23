@@ -1,0 +1,610 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aman Yadav | Full Stack Developer</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #eef2f7;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #1a1a2e;
+      line-height: 1.5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 30px 20px;
+    }
+
+    .resume {
+      max-width: 1020px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.04);
+      padding: 44px 50px 38px;
+      transition: all 0.2s;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .resume { box-shadow: none; border-radius: 0; padding: 36px 40px 30px; }
+      .section { break-inside: avoid; }
+    }
+
+    /* ── HEADER ── */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 28px;
+      padding-bottom: 22px;
+      border-bottom: 2px solid #f0f2f5;
+    }
+
+    .header-left h1 {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #0a0a1a;
+      line-height: 1.1;
+    }
+
+    .header-left .tagline {
+      font-size: 17px;
+      font-weight: 500;
+      color: #2563eb;
+      margin-top: 4px;
+    }
+
+    .header-left .location {
+      font-size: 14px;
+      color: #5a5a7a;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .header-right {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .header-right a {
+      color: #1a1a2e;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-right a:hover { color: #2563eb; }
+
+    .header-right .phone {
+      font-size: 14px;
+      color: #1a1a2e;
+      font-weight: 500;
+    }
+    .header-right .phone span { font-weight: 400; color: #5a5a7a; }
+
+    .header-right .links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      margin-top: 2px;
+    }
+    .header-right .links a {
+      font-size: 13px;
+      color: #2563eb;
+      font-weight: 500;
+    }
+    .header-right .links a:hover { text-decoration: underline; }
+
+    /* ── LAYOUT ── */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 2.2fr;
+      gap: 36px;
+      margin-top: 4px;
+    }
+
+    .section { margin-bottom: 28px; }
+    .section:last-child { margin-bottom: 0; }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #2563eb;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #f0f2f5;
+      padding-bottom: 8px;
+    }
+
+    .left-col .section-title { color: #1a1a2e; }
+
+    /* ── SKILLS ── */
+    .skill-item {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      margin-bottom: 10px;
+    }
+    .skill-tag {
+      background: #f0f4ff;
+      color: #1a1a2e;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid #e6edf8;
+      letter-spacing: 0.2px;
+    }
+    .skill-tag.highlight {
+      background: #2563eb;
+      color: #fff;
+      border-color: #2563eb;
+    }
+
+    .skill-category { margin-bottom: 14px; }
+    .skill-category:last-child { margin-bottom: 0; }
+    .skill-category .cat-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1a1a2e;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    /* ── EDUCATION ── */
+    .edu-item { margin-bottom: 16px; }
+    .edu-item:last-child { margin-bottom: 0; }
+    .edu-item .degree {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0a0a1a;
+    }
+    .edu-item .institution {
+      font-size: 14px;
+      font-weight: 500;
+      color: #1a1a2e;
+    }
+    .edu-item .meta {
+      font-size: 13px;
+      color: #5a5a7a;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+      margin-top: 1px;
+    }
+    .edu-item .coursework {
+      font-size: 13px;
+      color: #3a3a5a;
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+    .edu-item .coursework strong { color: #1a1a2e; font-weight: 600; }
+
+    /* ── EXPERIENCE ── */
+    .exp-item { margin-bottom: 22px; }
+    .exp-item:last-child { margin-bottom: 0; }
+    .exp-item .exp-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px 12px;
+      margin-bottom: 2px;
+    }
+    .exp-item .exp-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0a0a1a;
+    }
+    .exp-item .exp-company {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1a2e;
+    }
+    .exp-item .exp-date {
+      font-size: 13px;
+      color: #5a5a7a;
+      font-weight: 500;
+    }
+    .exp-item .exp-desc {
+      font-size: 14px;
+      color: #3a3a5a;
+      margin-top: 4px;
+      line-height: 1.6;
+    }
+    .exp-item ul {
+      padding-left: 18px;
+      margin-top: 5px;
+      list-style: none;
+    }
+    .exp-item ul li {
+      font-size: 13.5px;
+      color: #3a3a5a;
+      margin-bottom: 3px;
+      position: relative;
+      padding-left: 16px;
+    }
+    .exp-item ul li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: #2563eb;
+      font-size: 13px;
+    }
+
+    /* ── PROJECTS ── */
+    .project-item { margin-bottom: 22px; }
+    .project-item:last-child { margin-bottom: 0; }
+    .project-item .proj-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0a0a1a;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 12px;
+    }
+    .project-item .proj-title .role {
+      font-size: 13px;
+      font-weight: 500;
+      color: #2563eb;
+      background: #f0f4ff;
+      padding: 1px 12px;
+      border-radius: 14px;
+    }
+    .project-item .proj-desc {
+      font-size: 14px;
+      color: #3a3a5a;
+      margin-top: 4px;
+    }
+    .project-item .proj-tech {
+      font-size: 13px;
+      color: #5a5a7a;
+      margin-top: 4px;
+    }
+    .project-item .proj-tech strong { color: #1a1a2e; font-weight: 600; }
+    .project-item .proj-links {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+    }
+    .project-item .proj-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: #2563eb;
+      text-decoration: none;
+    }
+    .project-item .proj-links a:hover { text-decoration: underline; }
+    .project-item ul {
+      padding-left: 18px;
+      margin-top: 5px;
+      list-style: none;
+    }
+    .project-item ul li {
+      font-size: 13.5px;
+      color: #3a3a5a;
+      margin-bottom: 3px;
+      position: relative;
+      padding-left: 16px;
+    }
+    .project-item ul li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: #2563eb;
+      font-size: 13px;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 2px solid #f0f2f5;
+      text-align: center;
+      font-size: 13px;
+      color: #8a8aaa;
+      letter-spacing: 0.2px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 820px) {
+      .resume { padding: 30px 28px 26px; }
+      .grid-2 { grid-template-columns: 1fr; gap: 16px; }
+      .header { flex-direction: column; align-items: stretch; gap: 12px; }
+      .header-right { text-align: left; }
+      .header-right .links { justify-content: flex-start; }
+      .header-left h1 { font-size: 30px; }
+      .exp-item .exp-header { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 480px) {
+      .resume { padding: 20px 16px 18px; border-radius: 12px; }
+      .header-left h1 { font-size: 26px; }
+      .header-left .tagline { font-size: 15px; }
+      .header-right .links { flex-direction: column; gap: 4px; }
+      .project-item .proj-title { font-size: 15px; flex-direction: column; align-items: flex-start; }
+      .edu-item .meta { flex-direction: column; gap: 2px; }
+    }
+
+    .text-muted { color: #5a5a7a; }
+  </style>
+</head>
+<body>
+
+  <div class="resume">
+
+    <!-- ═══ HEADER ═══ -->
+    <header class="header">
+      <div class="header-left">
+        <h1>Aman Yadav</h1>
+        <div class="tagline">Full Stack Developer</div>
+        <div class="location">📍 New Delhi, India</div>
+      </div>
+      <div class="header-right">
+        <div class="phone">📞 <span>+91 87504 29847</span></div>
+        <div><a href="mailto:asimyadav857@gmail.com">✉ asimyadav857@gmail.com</a></div>
+        <div class="links">
+          <a href="https://github.com/amanyadav12designer" target="_blank">GitHub</a>
+          <a href="https://www.linkedin.com/in/aman-yadav-862892398/" target="_blank">LinkedIn</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ═══ 2-COLUMN ═══ -->
+    <div class="grid-2">
+
+      <!-- ─── LEFT COLUMN ─── -->
+      <div class="left-col">
+
+        <!-- ABOUT -->
+        <section class="section">
+          <div class="section-title">About</div>
+          <p style="font-size:14px; color:#2a2a4a; line-height:1.6;">
+            Full Stack Developer with hands-on experience building modern web applications
+            using React, Node.js, Express, and MongoDB. Passionate about clean code,
+            scalable architecture, and creating intuitive user experiences.
+          </p>
+        </section>
+
+        <!-- SKILLS -->
+        <section class="section">
+          <div class="section-title">Skills</div>
+
+          <div class="skill-category">
+            <span class="cat-label">Frontend</span>
+            <div class="skill-item">
+              <span class="skill-tag highlight">React</span>
+              <span class="skill-tag">JavaScript ES6+</span>
+              <span class="skill-tag">HTML5</span>
+              <span class="skill-tag">CSS3</span>
+              <span class="skill-tag">ReactFlow</span>
+              <span class="skill-tag">Responsive Design</span>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <span class="cat-label">Backend &amp; Database</span>
+            <div class="skill-item">
+              <span class="skill-tag">Node.js</span>
+              <span class="skill-tag">Express.js</span>
+              <span class="skill-tag">MongoDB</span>
+              <span class="skill-tag">Mongoose</span>
+              <span class="skill-tag">FastAPI</span>
+              <span class="skill-tag">Python</span>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <span class="cat-label">Other</span>
+            <div class="skill-item">
+              <span class="skill-tag">REST APIs</span>
+              <span class="skill-tag">JWT Auth</span>
+              <span class="skill-tag">Git &amp; GitHub</span>
+              <span class="skill-tag">UI/UX Principles</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══ EDUCATION ═══ -->
+        <section class="section">
+          <div class="section-title">Education</div>
+
+          <div class="edu-item">
+            <div class="degree">Bachelor of Computer Applications (BCA)</div>
+            <div class="institution">ISBM University</div>
+            <div class="meta">
+              <span>📍 Chhattisgarh, India</span>
+              <span>📅 2023 – 2026</span>
+              <span>🎓 Graduated</span>
+            </div>
+            <div class="coursework">
+              <strong>Relevant Coursework:</strong> Data Structures, Web Development,
+              Database Management, OOP, Operating Systems, Networking, Software Engineering
+            </div>
+          </div>
+
+          <div class="edu-item" style="margin-top:14px; padding-top:14px; border-top:1px solid #f0f2f5;">
+            <div style="font-size:14px; font-weight:600; color:#0a0a1a;">Higher Secondary (12th)</div>
+            <div style="font-size:13px; color:#1a1a2e;">CBSE Board — Science Stream</div>
+            <div class="meta">
+              <span>📍 New Delhi, India</span>
+              <span>📅 2021 – 2022</span>
+            </div>
+          </div>
+
+          <div class="edu-item" style="margin-top:12px;">
+            <div style="font-size:14px; font-weight:600; color:#0a0a1a;">Secondary (10th)</div>
+            <div style="font-size:13px; color:#1a1a2e;">CBSE Board</div>
+            <div class="meta">
+              <span>📍 New Delhi, India</span>
+              <span>📅 2019 – 2020</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ─── RIGHT COLUMN ─── -->
+      <div class="right-col">
+
+        <!-- ═══ EXPERIENCE ═══ (NEW) -->
+        <section class="section">
+          <div class="section-title">Experience</div>
+
+          <div class="exp-item">
+            <div class="exp-header">
+              <span class="exp-title">Full Stack Developer &amp; Platform Owner</span>
+              <span class="exp-date">2025 </span>
+            </div>
+            <div class="exp-company">Self-Employed / Freelance – Rental Housing Platform</div>
+            <div class="exp-desc">
+              Developed and maintain a full‑stack rental housing platform that connects property
+              seekers with landlords. The platform attracts real clients through its user‑friendly
+              interface, powerful search/filter capabilities, and reliable authentication.
+            </div>
+            <ul>
+              <li>Built complete CRUD operations for property listings using React, Express, and MongoDB</li>
+              <li>Designed REST APIs with JWT‑based authentication and authorization</li>
+              <li>Implemented advanced search &amp; filtering, favourites, and user profiles</li>
+              <li>Deployed and managed the application, handling client support and feature requests</li>
+              <li>Acquired multiple real‑estate clients through the live website, generating leads and inquiries</li>
+            </ul>
+            <div style="margin-top:6px; font-size:13px; color:#5a5a7a;">
+              <strong>Tech:</strong> React, Node.js, Express, MongoDB, Mongoose, JWT, REST APIs, Git
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══ FEATURED PROJECTS ═══ -->
+        <section class="section">
+          <div class="section-title">Featured Projects</div>
+
+          <!-- Project 1: Pipeline Builder -->
+          <div class="project-item">
+            <div class="proj-title">
+              Pipeline Builder System
+              <span class="role">Full Stack</span>
+            </div>
+            <div class="proj-desc">
+              Visual pipeline editor with drag‑and‑drop nodes, dynamic handles,
+              variable parsing, workflow validation, and DAG cycle detection.
+            </div>
+            <ul>
+              <li>Reusable node architecture via BaseNode component</li>
+              <li>Dynamic input handles from text variables using regex</li>
+              <li>Workflow validation with FastAPI backend</li>
+              <li>DAG cycle detection using DFS algorithm</li>
+            </ul>
+            <div class="proj-tech"><strong>Tech:</strong> React, ReactFlow, FastAPI, Python, REST APIs</div>
+            <div class="proj-links">
+              <a href="#" target="_blank">Live Demo</a>
+              <a href="#" target="_blank">Source Code</a>
+            </div>
+          </div>
+
+          <!-- Project 2: Rental Housing (already covered in Experience, but keep as project for technical showcase) -->
+          <div class="project-item">
+            <div class="proj-title">
+              Rental Housing Application
+              <span class="role">Full Stack</span>
+            </div>
+            <div class="proj-desc">
+              Full‑stack rental platform with property listings, CRUD operations,
+              search/filter, JWT authentication, and favourites functionality.
+            </div>
+            <ul>
+              <li>Complete CRUD using React, Express, and MongoDB</li>
+              <li>REST APIs with JWT authentication &amp; authorization</li>
+              <li>Property search, filtering, and favourites</li>
+              <li>Responsive UI with reusable React components</li>
+            </ul>
+            <div class="proj-tech"><strong>Tech:</strong> React, Node.js, Express, MongoDB, JWT, REST APIs</div>
+            <div class="proj-links">
+              <a href="https://rental-house-application.vercel.app/" target="_blank">Live Demo</a>
+              <a href="https://github.com/Amanyadav12designer/Rental-House.application" target="_blank">Source Code</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══ OTHER PROJECTS ═══ -->
+        <section class="section">
+          <div class="section-title">Other Projects</div>
+
+          <div class="project-item" style="margin-bottom:16px;">
+            <div class="proj-title" style="font-size:15px;">Task Management App</div>
+            <div class="proj-desc" style="font-size:13.5px;">
+              Task CRUD with filtering and state management using React Hooks.
+            </div>
+            <div class="proj-links">
+              <a href="https://react-task-manager-mu-indol.vercel.app/" target="_blank">Live Demo</a>
+              <a href="https://github.com/amanyadav12designer/react-task-manager" target="_blank">Source Code</a>
+            </div>
+          </div>
+
+          <div class="project-item" style="margin-bottom:16px;">
+            <div class="proj-title" style="font-size:15px;">Elite Royal — Clothing Brand</div>
+            <div class="proj-desc" style="font-size:13.5px;">
+              Responsive clothing brand website with modern UI and interactive sections.
+            </div>
+            <div class="proj-links">
+              <a href="https://amanyadav12designer.github.io/Clothing.Brand/" target="_blank">Live Demo</a>
+              <a href="https://github.com/amanyadav12designer/Clothing.Brand" target="_blank">Source Code</a>
+            </div>
+          </div>
+
+          <div class="project-item">
+            <div class="proj-title" style="font-size:15px;">SkyWings — Flight Booking UI</div>
+            <div class="proj-desc" style="font-size:13.5px;">
+              Flight booking interface inspired by real‑world travel platforms.
+            </div>
+            <div class="proj-links">
+              <a href="https://amanyadav12designer.github.io/aman.flight_booking/" target="_blank">Live Demo</a>
+              <a href="https://github.com/amanyadav12designer/aman.flight_booking" target="_blank">Source Code</a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+      <!-- /right-col -->
+
+    </div>
+    <!-- /grid-2 -->
+
+    <!-- ═══ FOOTER ═══ -->
+    <div class="footer">
+      © 2026 Aman Yadav — Full Stack Developer &bull; Built with ❤️
+    </div>
+
+  </div>
+  <!-- /resume -->
+
+</body>
+</html>
